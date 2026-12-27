@@ -1,33 +1,95 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy Policy - Sudoku Planet</title>
-<link rel="icon" href="../../icon.png">
+<meta name="description" content="This app has no sign-up and does not ask for your name or contact details. We have no servers that collect your data.">
+<link rel="canonical" href="https://sudoku.crogapp.com/privacy/en/">
+<link rel="alternate" hreflang="ko" href="https://sudoku.crogapp.com/privacy/ko/">
+<link rel="alternate" hreflang="en" href="https://sudoku.crogapp.com/privacy/en/">
+<link rel="alternate" hreflang="x-default" href="https://sudoku.crogapp.com/privacy/en/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/planet.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudoku Planet">
+<meta property="og:title" content="Privacy Policy - Sudoku Planet">
+<meta property="og:description" content="This app has no sign-up and does not ask for your name or contact details. We have no servers that collect your data.">
+<meta property="og:url" content="https://sudoku.crogapp.com/privacy/en/">
+<meta property="og:image" content="https://sudoku.crogapp.com/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141c31" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#3b4d7f">
 <style>
-:root{color-scheme:light dark}
-body{max-width:40rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;font:1rem/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-header{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;font-weight:600}
-header img{width:3rem;height:3rem;border-radius:22%}
-header nav{margin-left:auto;font-weight:400}
-h1{margin:0 0 .25rem;font-size:1.75rem;line-height:1.25}
-h2{margin:2.25rem 0 .5rem;font-size:1.125rem;line-height:1.4}
-p{margin:.5rem 0}
-.soft{opacity:.65}
-.mail{font-size:1.25rem;font-weight:600}
-footer{margin-top:3rem}
+@font-face { font-family: Planet; src: url(/planet.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { color-scheme: light dark; --top: #3b4d7f; --base: #fff; --text: #1a1b22; --soft: rgba(48, 49, 64, 0.72); --line: rgba(60, 62, 84, 0.16); --pen: #1464cf; --sky: #4a5889 url(/dawn-wide.jpg) 50% 72% / cover; --friend: url(/top-dawn.webp); }
+@media (prefers-color-scheme: dark) {
+  :root { --top: #141c31; --base: #14161b; --text: #fff; --soft: rgba(228, 233, 245, 0.68); --line: rgba(148, 158, 184, 0.2); --pen: #7dbbff; --sky: #111728 url(/night-wide.jpg) 62% 30% / cover; --friend: url(/top-night.webp); }
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--top); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.low { background: var(--base); }
+body { display: flex; flex-direction: column; min-height: 100vh; color: var(--text); font: 400 17px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+a { color: var(--pen); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 6px; }
+header { background: linear-gradient(var(--top), transparent 72px), var(--sky); color: #fff; }
+header > div { height: calc(216px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 20px 0; background: var(--friend) 50% 100% / auto 162px no-repeat; }
+header nav { display: flex; align-items: center; justify-content: space-between; max-width: 1080px; height: 56px; margin: 0 auto; font: 500 16px/1.4 Planet, -apple-system, system-ui, sans-serif; letter-spacing: -0.012em; }
+header a { display: flex; align-items: center; gap: 9px; min-height: 44px; color: #fff; text-decoration: none; }
+header a:first-child { font-weight: 600; }
+header img { width: 30px; height: 30px; border-radius: 7px; }
+main { position: relative; flex: 1; margin-top: -30px; border-radius: 30px 30px 0 0; background: var(--base); }
+article, footer { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+article { padding-top: 38px; }
+h1 { font: 700 30px/1.25 Planet, -apple-system, system-ui, sans-serif; letter-spacing: -0.028em; }
+h1 + p { margin-top: 8px; }
+h1 + .soft { margin-bottom: 20px; }
+h2 { margin: 34px 0 8px; padding-top: 30px; border-top: 1px solid var(--line); font-size: 19px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+p { margin: 10px 0; }
+.soft { color: var(--soft); font-size: 15px; line-height: 1.6; }
+.mail a { display: block; margin: 20px 0 14px; padding: 15px 20px; border-radius: 27px; background: var(--text); color: var(--base); font-weight: 600; text-align: center; text-decoration: none; }
+.questions { margin-top: 34px; border-top: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 0; font-weight: 600; line-height: 1.45; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 4px 0 0; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.3s; }
+[open] > summary::after { margin-top: 5px; transform: rotate(225deg); }
+details div { padding-bottom: 14px; }
+details p { margin: 0 0 12px; color: var(--soft); }
+footer { margin-top: 56px; padding-bottom: calc(44px + env(safe-area-inset-bottom)); font-size: 15px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+footer a { padding: 10px 0; color: var(--soft); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer p { display: none; }
+@media (min-width: 700px) {
+  header > div { height: 296px; background-size: auto 236px; }
+  header nav { height: 68px; font-size: 17px; }
+  main { margin-top: -34px; border-radius: 34px 34px 0 0; }
+  article { padding-top: 54px; }
+  h1 { font-size: 38px; }
+  .mail a { display: inline-block; padding-inline: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  summary::after { transition: none; }
+}
 </style>
-</head><body>
-<header><img src="../../icon.png" alt="">Sudoku Planet<nav><a href="../ko/" lang="ko">한국어</a></nav></header>
+</head>
+<body>
+<header><div><nav><a href="/"><img src="/icon.png" alt="">Sudoku Planet</a><a href="/privacy/ko/" lang="ko" hreflang="ko">한국어</a></nav></div></header>
+<main>
+<article>
 <h1>Privacy Policy</h1>
-<p class="soft">Sudoku Planet (iOS, Android)<br>Effective Dec 23, 2026</p>
+<p class="soft">Sudoku Planet (iOS, Android)<br>Effective Dec 27, 2026</p>
 <p>This app has no sign-up and does not ask for your name or contact details. We have no servers that collect your data.</p>
 <h2>1. Kept on your device and in your own backup</h2>
 <p>Your planets and plants, solved puzzles, settings and planet photos are stored on this device, in storage private to this app. Planet photos are pictures of the planet in the game. The app does not use your own photos or your camera.</p>
 <p>So that you can carry on after reinstalling the app or switching devices, this data is also saved automatically in your own backup. On iPhone and iPad it goes to your iCloud, and on Android your phone’s backup saves it to your Google Account. We cannot see these backups.</p>
 <p>Deleting the app removes everything from the device. On iPhone and iPad, turning off the backup in Settings &gt; Backup deletes what that device saved in iCloud. On Android, you can turn off or delete the backup in your phone’s settings.</p>
 <h2>2. Ads</h2>
-<p>The free version shows an ad from Google AdMob below the puzzle, and you can choose to watch an ad for more hints or crops. To show and measure ads and to prevent fraud, Google may process your IP address, device information, app use and ad interactions, diagnostic data and advertising identifier. This data is encrypted in transit.</p>
+<p>The free version shows an ad from Google AdMob at the bottom of the screen, and you can choose to watch an ad for more hints or crops. To show and measure ads and to prevent fraud, Google may process your IP address, device information, app use and ad interactions, diagnostic data and advertising identifier. This data is encrypted in transit.</p>
 <p>We request only non-personalized ads suitable for all ages, and we do not track you across other companies’ apps or websites. Where consent is required, we ask first, and you can change your choice at any time in Settings &gt; Ad Privacy Choices. Once you buy ad removal, the app no longer requests ads.</p>
 <p>Where the law requires it, the app checks your age range (for example, under 13) with the App Store or Google Play each time it opens. We use it only to turn on the ad settings that protect children and teens, and we do not store it.</p>
 <p>How Google uses this data:</p>
@@ -38,5 +100,21 @@ footer{margin-top:3rem}
 <p>Depending on the law where you live, you may access, correct or delete your personal data, object to its use, and complain to a data protection authority. We keep no copy of your data, and you can delete what is on your device and in your backup as described above. For data Google processes for ads, see the link above.</p>
 <h2>5. Contact and changes</h2>
 <p>Please use the developer contact on the app’s App Store or Google Play page. If this policy changes, we will update this page with a new effective date.</p>
-<footer><a href="../../support/en/">Help and Contact</a></footer>
-</body></html>
+</article>
+<footer>
+<nav><a href="/support/en/">Help and Contact</a><a href="/privacy/en/">Privacy Policy</a><a href="mailto:support@crogapp.com">support@crogapp.com</a></nav>
+<p>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+</footer>
+</main>
+<script>
+(() => {
+  const root = document.documentElement, look = () => {
+    const end = root.scrollHeight - innerHeight;
+    root.classList.toggle('low', scrollY > Math.max(end / 2, end - 200));
+  };
+  addEventListener('scroll', look, { passive: true });
+  look();
+})();
+</script>
+</body>
+</html>

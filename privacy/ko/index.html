@@ -1,33 +1,95 @@
 <!DOCTYPE html>
-<html lang="ko"><head>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>개인정보 처리방침 - 스도쿠 플래닛</title>
-<link rel="icon" href="../../icon.png">
+<meta name="description" content="이 앱은 회원 가입이 없고, 이름이나 연락처를 묻지 않습니다. 이용자의 정보를 모아 두는 서버도 없습니다.">
+<link rel="canonical" href="https://sudoku.crogapp.com/privacy/ko/">
+<link rel="alternate" hreflang="ko" href="https://sudoku.crogapp.com/privacy/ko/">
+<link rel="alternate" hreflang="en" href="https://sudoku.crogapp.com/privacy/en/">
+<link rel="alternate" hreflang="x-default" href="https://sudoku.crogapp.com/privacy/en/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/planet.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스도쿠 플래닛">
+<meta property="og:title" content="개인정보 처리방침 - 스도쿠 플래닛">
+<meta property="og:description" content="이 앱은 회원 가입이 없고, 이름이나 연락처를 묻지 않습니다. 이용자의 정보를 모아 두는 서버도 없습니다.">
+<meta property="og:url" content="https://sudoku.crogapp.com/privacy/ko/">
+<meta property="og:image" content="https://sudoku.crogapp.com/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141c31" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#3b4d7f">
 <style>
-:root{color-scheme:light dark}
-body{max-width:40rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;font:1rem/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-header{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;font-weight:600}
-header img{width:3rem;height:3rem;border-radius:22%}
-header nav{margin-left:auto;font-weight:400}
-h1{margin:0 0 .25rem;font-size:1.75rem;line-height:1.25}
-h2{margin:2.25rem 0 .5rem;font-size:1.125rem;line-height:1.4}
-p{margin:.5rem 0}
-.soft{opacity:.65}
-.mail{font-size:1.25rem;font-weight:600}
-footer{margin-top:3rem}
+@font-face { font-family: Planet; src: url(/planet.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { color-scheme: light dark; --top: #3b4d7f; --base: #fff; --text: #1a1b22; --soft: rgba(48, 49, 64, 0.72); --line: rgba(60, 62, 84, 0.16); --pen: #1464cf; --sky: #4a5889 url(/dawn-wide.jpg) 50% 72% / cover; --friend: url(/top-dawn.webp); }
+@media (prefers-color-scheme: dark) {
+  :root { --top: #141c31; --base: #14161b; --text: #fff; --soft: rgba(228, 233, 245, 0.68); --line: rgba(148, 158, 184, 0.2); --pen: #7dbbff; --sky: #111728 url(/night-wide.jpg) 62% 30% / cover; --friend: url(/top-night.webp); }
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--top); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.low { background: var(--base); }
+body { display: flex; flex-direction: column; min-height: 100vh; color: var(--text); font: 400 17px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+a { color: var(--pen); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 6px; }
+header { background: linear-gradient(var(--top), transparent 72px), var(--sky); color: #fff; }
+header > div { height: calc(216px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 20px 0; background: var(--friend) 50% 100% / auto 162px no-repeat; }
+header nav { display: flex; align-items: center; justify-content: space-between; max-width: 1080px; height: 56px; margin: 0 auto; font: 500 16px/1.4 Planet, -apple-system, system-ui, sans-serif; letter-spacing: -0.012em; }
+header a { display: flex; align-items: center; gap: 9px; min-height: 44px; color: #fff; text-decoration: none; }
+header a:first-child { font-weight: 600; }
+header img { width: 30px; height: 30px; border-radius: 7px; }
+main { position: relative; flex: 1; margin-top: -30px; border-radius: 30px 30px 0 0; background: var(--base); }
+article, footer { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+article { padding-top: 38px; }
+h1 { font: 700 30px/1.25 Planet, -apple-system, system-ui, sans-serif; letter-spacing: -0.028em; }
+h1 + p { margin-top: 8px; }
+h1 + .soft { margin-bottom: 20px; }
+h2 { margin: 34px 0 8px; padding-top: 30px; border-top: 1px solid var(--line); font-size: 19px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+p { margin: 10px 0; }
+.soft { color: var(--soft); font-size: 15px; line-height: 1.6; }
+.mail a { display: block; margin: 20px 0 14px; padding: 15px 20px; border-radius: 27px; background: var(--text); color: var(--base); font-weight: 600; text-align: center; text-decoration: none; }
+.questions { margin-top: 34px; border-top: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 0; font-weight: 600; line-height: 1.45; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 4px 0 0; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.3s; }
+[open] > summary::after { margin-top: 5px; transform: rotate(225deg); }
+details div { padding-bottom: 14px; }
+details p { margin: 0 0 12px; color: var(--soft); }
+footer { margin-top: 56px; padding-bottom: calc(44px + env(safe-area-inset-bottom)); font-size: 15px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+footer a { padding: 10px 0; color: var(--soft); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer p { display: none; }
+@media (min-width: 700px) {
+  header > div { height: 296px; background-size: auto 236px; }
+  header nav { height: 68px; font-size: 17px; }
+  main { margin-top: -34px; border-radius: 34px 34px 0 0; }
+  article { padding-top: 54px; }
+  h1 { font-size: 38px; }
+  .mail a { display: inline-block; padding-inline: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  summary::after { transition: none; }
+}
 </style>
-</head><body>
-<header><img src="../../icon.png" alt="">스도쿠 플래닛<nav><a href="../en/" lang="en">English</a></nav></header>
+</head>
+<body>
+<header><div><nav><a href="/ko/"><img src="/icon.png" alt="">스도쿠 플래닛</a><a href="/privacy/en/" lang="en" hreflang="en">English</a></nav></div></header>
+<main>
+<article>
 <h1>개인정보 처리방침</h1>
-<p class="soft">스도쿠 플래닛 (iOS, Android)<br>시행일: 2026년 12월 23일</p>
+<p class="soft">스도쿠 플래닛 (iOS, Android)<br>시행일: 2026년 12월 27일</p>
 <p>이 앱은 회원 가입이 없고, 이름이나 연락처를 묻지 않습니다. 이용자의 정보를 모아 두는 서버도 없습니다.</p>
 <h2>1. 기기와 본인의 백업에 저장하는 정보</h2>
 <p>별과 식물, 푼 스도쿠의 기록, 설정, 별의 기념사진은 이 기기의 앱 전용 저장 공간에 저장합니다. 기념사진은 게임 속 별을 그린 그림이며, 앱은 이용자의 사진이나 카메라를 쓰지 않습니다.</p>
 <p>앱을 다시 설치하거나 새 기기로 바꿔도 이어서 할 수 있도록, 이 정보는 이용자 본인의 백업에도 저절로 담깁니다. iPhone과 iPad에서는 본인의 iCloud에, Android에서는 휴대폰의 백업 기능을 통해 본인의 Google 계정에 저장됩니다. 저희는 이 백업을 볼 수 없습니다.</p>
 <p>앱을 삭제하면 기기에 있는 정보는 모두 지워집니다. iPhone과 iPad에서는 “설정 &gt; 백업”에서 백업을 끄면 그 기기가 iCloud에 저장한 기록이 지워지고, Android에서는 휴대폰 설정에서 백업을 끄거나 지울 수 있습니다.</p>
 <h2>2. 광고</h2>
-<p>무료로 이용할 때 스도쿠 화면 아래에 Google AdMob 광고가 나오며, 원할 때 광고를 보고 힌트나 작물을 더 받을 수 있습니다. 광고를 보여 주고, 효과를 측정하고, 부정 이용을 막기 위해 Google이 IP 주소, 기기 정보, 앱 이용과 광고 반응, 진단 정보, 광고 식별자를 처리할 수 있습니다. 이 정보는 암호화해 전송합니다.</p>
+<p>무료로 이용할 때 화면 아래에 Google AdMob 광고가 나오며, 원할 때 광고를 보고 힌트나 작물을 더 받을 수 있습니다. 광고를 보여 주고, 효과를 측정하고, 부정 이용을 막기 위해 Google이 IP 주소, 기기 정보, 앱 이용과 광고 반응, 진단 정보, 광고 식별자를 처리할 수 있습니다. 이 정보는 암호화해 전송합니다.</p>
 <p>저희는 모든 연령에 알맞은 비맞춤 광고만 요청하며, 다른 회사의 앱이나 웹사이트에서 이용자를 추적하지 않습니다. 동의가 필요한 지역에서는 먼저 동의를 받고, “설정 &gt; 광고 개인정보 설정”에서 언제든지 바꿀 수 있습니다. 광고 제거를 구매하면 더는 광고를 요청하지 않습니다.</p>
 <p>법으로 정한 지역에서는 앱을 켤 때마다 App Store나 Google Play에서 이용자의 연령대(예: 13세 미만)를 확인합니다. 어린이와 청소년을 보호하는 광고 설정을 켜는 데만 쓰고 저장하지 않습니다.</p>
 <p>Google의 정보 처리 방식:</p>
@@ -38,5 +100,21 @@ footer{margin-top:3rem}
 <p>사는 곳의 법에 따라 개인정보를 열람, 정정, 삭제하거나 처리에 반대하고, 개인정보 보호 기관에 신고할 수 있습니다. 저희가 따로 보관하는 정보는 없으며, 기기와 백업에 있는 정보는 위에 적은 방법으로 직접 지울 수 있습니다. Google이 광고를 위해 처리하는 정보는 위의 링크를 참고해 주세요.</p>
 <h2>5. 문의와 변경</h2>
 <p>App Store 또는 Google Play의 앱 페이지에 있는 개발자 연락처로 문의해 주세요. 방침이 바뀌면 이 화면에 새 시행일과 함께 알립니다.</p>
-<footer><a href="../../support/ko/">도움말과 문의</a></footer>
-</body></html>
+</article>
+<footer>
+<nav><a href="/support/ko/">도움말과 문의</a><a href="/privacy/ko/">개인정보 처리방침</a><a href="mailto:support@crogapp.com">support@crogapp.com</a></nav>
+<p>Apple, Apple 로고, iPhone, iPad는 미국과 그 밖의 나라와 지역에서 등록된 Apple Inc.의 상표입니다. App Store는 Apple Inc.의 서비스표입니다.</p>
+</footer>
+</main>
+<script>
+(() => {
+  const root = document.documentElement, look = () => {
+    const end = root.scrollHeight - innerHeight;
+    root.classList.toggle('low', scrollY > Math.max(end / 2, end - 200));
+  };
+  addEventListener('scroll', look, { passive: true });
+  look();
+})();
+</script>
+</body>
+</html>

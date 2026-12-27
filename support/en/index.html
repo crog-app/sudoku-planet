@@ -1,47 +1,120 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Help and Contact - Sudoku Planet</title>
-<link rel="icon" href="../../icon.png">
+<meta name="description" content="Questions or problems? Send us an email.">
+<link rel="canonical" href="https://sudoku.crogapp.com/support/en/">
+<link rel="alternate" hreflang="ko" href="https://sudoku.crogapp.com/support/ko/">
+<link rel="alternate" hreflang="en" href="https://sudoku.crogapp.com/support/en/">
+<link rel="alternate" hreflang="x-default" href="https://sudoku.crogapp.com/support/en/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/planet.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudoku Planet">
+<meta property="og:title" content="Help and Contact - Sudoku Planet">
+<meta property="og:description" content="Questions or problems? Send us an email.">
+<meta property="og:url" content="https://sudoku.crogapp.com/support/en/">
+<meta property="og:image" content="https://sudoku.crogapp.com/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141c31" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#3b4d7f">
 <style>
-:root{color-scheme:light dark}
-body{max-width:40rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;font:1rem/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-header{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;font-weight:600}
-header img{width:3rem;height:3rem;border-radius:22%}
-header nav{margin-left:auto;font-weight:400}
-h1{margin:0 0 .25rem;font-size:1.75rem;line-height:1.25}
-h2{margin:2.25rem 0 .5rem;font-size:1.125rem;line-height:1.4}
-p{margin:.5rem 0}
-.soft{opacity:.65}
-.mail{font-size:1.25rem;font-weight:600}
-footer{margin-top:3rem}
+@font-face { font-family: Planet; src: url(/planet.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { color-scheme: light dark; --top: #3b4d7f; --base: #fff; --text: #1a1b22; --soft: rgba(48, 49, 64, 0.72); --line: rgba(60, 62, 84, 0.16); --pen: #1464cf; --sky: #4a5889 url(/dawn-wide.jpg) 50% 72% / cover; --friend: url(/top-dawn.webp); }
+@media (prefers-color-scheme: dark) {
+  :root { --top: #141c31; --base: #14161b; --text: #fff; --soft: rgba(228, 233, 245, 0.68); --line: rgba(148, 158, 184, 0.2); --pen: #7dbbff; --sky: #111728 url(/night-wide.jpg) 62% 30% / cover; --friend: url(/top-night.webp); }
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--top); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.low { background: var(--base); }
+body { display: flex; flex-direction: column; min-height: 100vh; color: var(--text); font: 400 17px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+a { color: var(--pen); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 6px; }
+header { background: linear-gradient(var(--top), transparent 72px), var(--sky); color: #fff; }
+header > div { height: calc(216px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 20px 0; background: var(--friend) 50% 100% / auto 162px no-repeat; }
+header nav { display: flex; align-items: center; justify-content: space-between; max-width: 1080px; height: 56px; margin: 0 auto; font: 500 16px/1.4 Planet, -apple-system, system-ui, sans-serif; letter-spacing: -0.012em; }
+header a { display: flex; align-items: center; gap: 9px; min-height: 44px; color: #fff; text-decoration: none; }
+header a:first-child { font-weight: 600; }
+header img { width: 30px; height: 30px; border-radius: 7px; }
+main { position: relative; flex: 1; margin-top: -30px; border-radius: 30px 30px 0 0; background: var(--base); }
+article, footer { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+article { padding-top: 38px; }
+h1 { font: 700 30px/1.25 Planet, -apple-system, system-ui, sans-serif; letter-spacing: -0.028em; }
+h1 + p { margin-top: 8px; }
+h1 + .soft { margin-bottom: 20px; }
+h2 { margin: 34px 0 8px; padding-top: 30px; border-top: 1px solid var(--line); font-size: 19px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+p { margin: 10px 0; }
+.soft { color: var(--soft); font-size: 15px; line-height: 1.6; }
+.mail a { display: block; margin: 20px 0 14px; padding: 15px 20px; border-radius: 27px; background: var(--text); color: var(--base); font-weight: 600; text-align: center; text-decoration: none; }
+.questions { margin-top: 34px; border-top: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 0; font-weight: 600; line-height: 1.45; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 4px 0 0; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.3s; }
+[open] > summary::after { margin-top: 5px; transform: rotate(225deg); }
+details div { padding-bottom: 14px; }
+details p { margin: 0 0 12px; color: var(--soft); }
+footer { margin-top: 56px; padding-bottom: calc(44px + env(safe-area-inset-bottom)); font-size: 15px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+footer a { padding: 10px 0; color: var(--soft); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer p { display: none; }
+@media (min-width: 700px) {
+  header > div { height: 296px; background-size: auto 236px; }
+  header nav { height: 68px; font-size: 17px; }
+  main { margin-top: -34px; border-radius: 34px 34px 0 0; }
+  article { padding-top: 54px; }
+  h1 { font-size: 38px; }
+  .mail a { display: inline-block; padding-inline: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  summary::after { transition: none; }
+}
 </style>
-</head><body>
-<header><img src="../../icon.png" alt="">Sudoku Planet<nav><a href="../ko/" lang="ko">한국어</a></nav></header>
+</head>
+<body>
+<header><div><nav><a href="/"><img src="/icon.png" alt="">Sudoku Planet</a><a href="/support/ko/" lang="ko" hreflang="ko">한국어</a></nav></div></header>
+<main>
+<article>
 <h1>Help and Contact</h1>
 <p>Questions or problems? Send us an email.</p>
 <p class="mail"><a href="mailto:support@crogapp.com">support@crogapp.com</a></p>
 <p class="soft">Tell us your device and the app version so we can help faster. The version is at the bottom of “Settings”.</p>
-<h2>Can I carry on after reinstalling the app or switching devices?</h2>
-<p>On iPhone and iPad you can, as long as you are signed in to iCloud with the same Apple Account. When you install the app and open it, it looks for your planet and asks whether to carry on with it. If it doesn’t ask, choose your planet in “Settings &gt; Backup”.</p>
+<div class="questions">
+<details><summary>Can I carry on after reinstalling the app or switching devices?</summary><div><p>On iPhone and iPad you can, as long as you are signed in to iCloud with the same Apple Account. When you install the app and open it, it looks for your planet and asks whether to carry on with it. If it doesn’t ask, choose your planet in “Settings &gt; Backup”.</p>
 <p>On Android, your planet comes back when you reinstall the app, as long as Google backup is on in your phone’s settings. Phones back up about once a day, so the last few puzzles may be missing.</p>
 <p>The time of your last backup is in “Settings &gt; Backup”. If a backup didn’t go through, the reason is there too.</p>
-<p>Progress can’t be moved between iPhone and Android.</p>
-<h2>I removed ads, but they are back</h2>
-<p>Tap “Restore Purchase” in “Settings”. You need the Apple Account or Google Account you paid with. A purchase on iPhone doesn’t carry over to Android, or the other way around.</p>
-<h2>I saw an inappropriate ad</h2>
-<p>Tap the AdChoices icon in the corner of the ad, then “Why this ad?”, to report it to Google. You can also email us a screenshot, and we’ll see whether we can block it.</p>
-<h2>How do I get a refund?</h2>
-<p>The stores handle payments and refunds. If you paid in the App Store, please ask Apple.</p>
+<p>Progress can’t be moved between iPhone and Android.</p></div></details>
+<details><summary>I removed ads, but they are back</summary><div><p>Tap “Restore Purchase” in “Settings”. You need the Apple Account or Google Account you paid with. A purchase on iPhone doesn’t carry over to Android, or the other way around.</p></div></details>
+<details><summary>I saw an inappropriate ad</summary><div><p>Tap the AdChoices icon in the corner of the ad, then “Why this ad?”, to report it to Google. You can also email us a screenshot, and we’ll see whether we can block it.</p></div></details>
+<details><summary>How do I get a refund?</summary><div><p>The stores handle payments and refunds. If you paid in the App Store, please ask Apple.</p>
 <p><a href="https://reportaproblem.apple.com">https://reportaproblem.apple.com</a></p>
 <p>If you paid on Google Play, please ask Google within 48 hours. After that, send us an email.</p>
-<p><a href="https://support.google.com/googleplay/answer/15574897">https://support.google.com/googleplay/answer/15574897</a></p>
-<h2>When does a number turn red?</h2>
-<p>Only when the same number is already in that row, column or box, and it counts as a mistake. A number that doesn’t repeat stays as it is, even if it isn’t the answer. If you are stuck, tap “Hint”.</p>
-<h2>Do plants wilt if I take a break?</h2>
-<p>No. They wait for you, even after a long break or a mistake.</p>
-<h2>My planet doesn’t appear or is slow</h2>
-<p>Close other apps and open this one again. On Android, updating “Android System WebView” in the Play Store can help. You can still play sudoku and keep your progress while the planet can’t be shown.</p>
-<footer><a href="../../privacy/en/">Privacy Policy</a></footer>
-</body></html>
+<p><a href="https://support.google.com/googleplay/answer/15574897">https://support.google.com/googleplay/answer/15574897</a></p></div></details>
+<details><summary>When does a number turn red?</summary><div><p>Only when the same number is already in that row, column or box, and it counts as a mistake. A number that doesn’t repeat stays as it is, even if it isn’t the answer. If you are stuck, tap “Hint”.</p></div></details>
+<details><summary>Do plants wilt if I take a break?</summary><div><p>No. They wait for you, even after a long break or a mistake.</p></div></details>
+<details><summary>My planet doesn’t appear or is slow</summary><div><p>Close other apps and open this one again. On Android, updating “Android System WebView” in the Play Store can help. You can still play sudoku and keep your progress while the planet can’t be shown.</p></div></details>
+</div>
+</article>
+<footer>
+<nav><a href="/support/en/">Help and Contact</a><a href="/privacy/en/">Privacy Policy</a><a href="mailto:support@crogapp.com">support@crogapp.com</a></nav>
+<p>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+</footer>
+</main>
+<script>
+(() => {
+  const root = document.documentElement, look = () => {
+    const end = root.scrollHeight - innerHeight;
+    root.classList.toggle('low', scrollY > Math.max(end / 2, end - 200));
+  };
+  addEventListener('scroll', look, { passive: true });
+  look();
+})();
+</script>
+</body>
+</html>

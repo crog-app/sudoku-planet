@@ -1,47 +1,120 @@
 <!DOCTYPE html>
-<html lang="ko"><head>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>도움말과 문의 - 스도쿠 플래닛</title>
-<link rel="icon" href="../../icon.png">
+<meta name="description" content="궁금하거나 불편한 점은 메일로 알려 주세요.">
+<link rel="canonical" href="https://sudoku.crogapp.com/support/ko/">
+<link rel="alternate" hreflang="ko" href="https://sudoku.crogapp.com/support/ko/">
+<link rel="alternate" hreflang="en" href="https://sudoku.crogapp.com/support/en/">
+<link rel="alternate" hreflang="x-default" href="https://sudoku.crogapp.com/support/en/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/planet.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스도쿠 플래닛">
+<meta property="og:title" content="도움말과 문의 - 스도쿠 플래닛">
+<meta property="og:description" content="궁금하거나 불편한 점은 메일로 알려 주세요.">
+<meta property="og:url" content="https://sudoku.crogapp.com/support/ko/">
+<meta property="og:image" content="https://sudoku.crogapp.com/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141c31" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#3b4d7f">
 <style>
-:root{color-scheme:light dark}
-body{max-width:40rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;font:1rem/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-header{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;font-weight:600}
-header img{width:3rem;height:3rem;border-radius:22%}
-header nav{margin-left:auto;font-weight:400}
-h1{margin:0 0 .25rem;font-size:1.75rem;line-height:1.25}
-h2{margin:2.25rem 0 .5rem;font-size:1.125rem;line-height:1.4}
-p{margin:.5rem 0}
-.soft{opacity:.65}
-.mail{font-size:1.25rem;font-weight:600}
-footer{margin-top:3rem}
+@font-face { font-family: Planet; src: url(/planet.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { color-scheme: light dark; --top: #3b4d7f; --base: #fff; --text: #1a1b22; --soft: rgba(48, 49, 64, 0.72); --line: rgba(60, 62, 84, 0.16); --pen: #1464cf; --sky: #4a5889 url(/dawn-wide.jpg) 50% 72% / cover; --friend: url(/top-dawn.webp); }
+@media (prefers-color-scheme: dark) {
+  :root { --top: #141c31; --base: #14161b; --text: #fff; --soft: rgba(228, 233, 245, 0.68); --line: rgba(148, 158, 184, 0.2); --pen: #7dbbff; --sky: #111728 url(/night-wide.jpg) 62% 30% / cover; --friend: url(/top-night.webp); }
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--top); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.low { background: var(--base); }
+body { display: flex; flex-direction: column; min-height: 100vh; color: var(--text); font: 400 17px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+a { color: var(--pen); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 6px; }
+header { background: linear-gradient(var(--top), transparent 72px), var(--sky); color: #fff; }
+header > div { height: calc(216px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 20px 0; background: var(--friend) 50% 100% / auto 162px no-repeat; }
+header nav { display: flex; align-items: center; justify-content: space-between; max-width: 1080px; height: 56px; margin: 0 auto; font: 500 16px/1.4 Planet, -apple-system, system-ui, sans-serif; letter-spacing: -0.012em; }
+header a { display: flex; align-items: center; gap: 9px; min-height: 44px; color: #fff; text-decoration: none; }
+header a:first-child { font-weight: 600; }
+header img { width: 30px; height: 30px; border-radius: 7px; }
+main { position: relative; flex: 1; margin-top: -30px; border-radius: 30px 30px 0 0; background: var(--base); }
+article, footer { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+article { padding-top: 38px; }
+h1 { font: 700 30px/1.25 Planet, -apple-system, system-ui, sans-serif; letter-spacing: -0.028em; }
+h1 + p { margin-top: 8px; }
+h1 + .soft { margin-bottom: 20px; }
+h2 { margin: 34px 0 8px; padding-top: 30px; border-top: 1px solid var(--line); font-size: 19px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+p { margin: 10px 0; }
+.soft { color: var(--soft); font-size: 15px; line-height: 1.6; }
+.mail a { display: block; margin: 20px 0 14px; padding: 15px 20px; border-radius: 27px; background: var(--text); color: var(--base); font-weight: 600; text-align: center; text-decoration: none; }
+.questions { margin-top: 34px; border-top: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 0; font-weight: 600; line-height: 1.45; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 4px 0 0; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.3s; }
+[open] > summary::after { margin-top: 5px; transform: rotate(225deg); }
+details div { padding-bottom: 14px; }
+details p { margin: 0 0 12px; color: var(--soft); }
+footer { margin-top: 56px; padding-bottom: calc(44px + env(safe-area-inset-bottom)); font-size: 15px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+footer a { padding: 10px 0; color: var(--soft); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer p { display: none; }
+@media (min-width: 700px) {
+  header > div { height: 296px; background-size: auto 236px; }
+  header nav { height: 68px; font-size: 17px; }
+  main { margin-top: -34px; border-radius: 34px 34px 0 0; }
+  article { padding-top: 54px; }
+  h1 { font-size: 38px; }
+  .mail a { display: inline-block; padding-inline: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  summary::after { transition: none; }
+}
 </style>
-</head><body>
-<header><img src="../../icon.png" alt="">스도쿠 플래닛<nav><a href="../en/" lang="en">English</a></nav></header>
+</head>
+<body>
+<header><div><nav><a href="/ko/"><img src="/icon.png" alt="">스도쿠 플래닛</a><a href="/support/en/" lang="en" hreflang="en">English</a></nav></div></header>
+<main>
+<article>
 <h1>도움말과 문의</h1>
 <p>궁금하거나 불편한 점은 메일로 알려 주세요.</p>
 <p class="mail"><a href="mailto:support@crogapp.com">support@crogapp.com</a></p>
 <p class="soft">쓰시는 기기와 앱 버전을 함께 적어 주시면 더 빨리 도와드릴 수 있어요. 버전은 “설정” 맨 아래에 있어요.</p>
-<h2>앱을 다시 깔거나 기기를 바꿔도 이어서 할 수 있나요?</h2>
-<p>iPhone과 iPad에서는 같은 Apple 계정으로 iCloud에 로그인되어 있으면 이어서 할 수 있어요. 앱을 새로 깔고 열면 전에 키우던 별을 찾아 이어서 키울지 물어봐요. 묻지 않으면 “설정 &gt; 백업”에서 고를 수 있어요.</p>
+<div class="questions">
+<details><summary>앱을 다시 깔거나 기기를 바꿔도 이어서 할 수 있나요?</summary><div><p>iPhone과 iPad에서는 같은 Apple 계정으로 iCloud에 로그인되어 있으면 이어서 할 수 있어요. 앱을 새로 깔고 열면 전에 키우던 별을 찾아 이어서 키울지 물어봐요. 묻지 않으면 “설정 &gt; 백업”에서 고를 수 있어요.</p>
 <p>Android에서는 휴대폰 설정에서 Google 백업이 켜져 있으면 앱을 다시 깔 때 저절로 돌아와요. 하루에 한 번쯤 백업하므로 마지막에 푼 몇 판은 빠질 수 있어요.</p>
 <p>마지막으로 백업한 때는 “설정 &gt; 백업”에 나와요. 백업하지 못했으면 그 까닭도 함께 알려 드려요.</p>
-<p>iPhone과 Android 사이에서는 기록을 옮길 수 없어요.</p>
-<h2>광고를 없앴는데 다시 나와요</h2>
-<p>“설정”에서 “구입 항목 복원”을 눌러 주세요. 결제할 때 쓴 Apple 계정이나 Google 계정이어야 해요. iPhone에서 결제한 것은 Android에 이어지지 않고, 반대도 마찬가지예요.</p>
-<h2>이상한 광고가 나왔어요</h2>
-<p>광고 모서리의 AdChoices 표시를 누르고 “이 광고가 표시된 이유”로 들어가면 Google에 신고할 수 있어요. 그 화면을 찍어 메일로 보내 주시면 저희도 막을 수 있는지 살펴볼게요.</p>
-<h2>환불을 받고 싶어요</h2>
-<p>결제와 환불은 스토어가 처리해요. App Store에서 결제했다면 Apple에 요청해 주세요.</p>
+<p>iPhone과 Android 사이에서는 기록을 옮길 수 없어요.</p></div></details>
+<details><summary>광고를 없앴는데 다시 나와요</summary><div><p>“설정”에서 “구입 항목 복원”을 눌러 주세요. 결제할 때 쓴 Apple 계정이나 Google 계정이어야 해요. iPhone에서 결제한 것은 Android에 이어지지 않고, 반대도 마찬가지예요.</p></div></details>
+<details><summary>이상한 광고가 나왔어요</summary><div><p>광고 모서리의 AdChoices 표시를 누르고 “이 광고가 표시된 이유”로 들어가면 Google에 신고할 수 있어요. 그 화면을 찍어 메일로 보내 주시면 저희도 막을 수 있는지 살펴볼게요.</p></div></details>
+<details><summary>환불을 받고 싶어요</summary><div><p>결제와 환불은 스토어가 처리해요. App Store에서 결제했다면 Apple에 요청해 주세요.</p>
 <p><a href="https://reportaproblem.apple.com">https://reportaproblem.apple.com</a></p>
 <p>Google Play에서 결제했다면 48시간 안에는 Google에 요청하고, 그 뒤에는 저희에게 메일을 보내 주세요.</p>
-<p><a href="https://support.google.com/googleplay/answer/15574897">https://support.google.com/googleplay/answer/15574897</a></p>
-<h2>숫자는 언제 빨갛게 보이나요?</h2>
-<p>같은 가로줄이나 세로줄, 상자에 같은 숫자가 있을 때만 빨갛게 보이고 실수로 세요. 겹치지 않으면 답과 달라도 먼저 알려 주지 않아요. 막히면 “힌트”를 눌러 보세요.</p>
-<h2>오래 쉬면 식물이 시드나요?</h2>
-<p>아니요. 며칠을 쉬어도, 실수를 해도 식물은 그대로 기다려요.</p>
-<h2>별이 보이지 않거나 느려요</h2>
-<p>다른 앱을 닫고 이 앱을 다시 열어 보세요. Android에서는 Play 스토어에서 “Android System WebView”를 업데이트하면 나아질 수 있어요. 별이 보이지 않을 때도 스도쿠와 기록은 그대로 쓸 수 있어요.</p>
-<footer><a href="../../privacy/ko/">개인정보 처리방침</a></footer>
-</body></html>
+<p><a href="https://support.google.com/googleplay/answer/15574897">https://support.google.com/googleplay/answer/15574897</a></p></div></details>
+<details><summary>숫자는 언제 빨갛게 보이나요?</summary><div><p>같은 가로줄이나 세로줄, 상자에 같은 숫자가 있을 때만 빨갛게 보이고 실수가 한 번 늘어요. 겹치지 않으면 답과 달라도 먼저 알려 주지 않아요. 막히면 “힌트”를 눌러 보세요.</p></div></details>
+<details><summary>오래 쉬면 식물이 시드나요?</summary><div><p>아니요. 며칠을 쉬어도, 실수를 해도 식물은 그대로 기다려요.</p></div></details>
+<details><summary>별이 보이지 않거나 느려요</summary><div><p>다른 앱을 닫고 이 앱을 다시 열어 보세요. Android에서는 Play 스토어에서 “Android System WebView”를 업데이트하면 나아질 수 있어요. 별이 보이지 않을 때도 스도쿠와 기록은 그대로 쓸 수 있어요.</p></div></details>
+</div>
+</article>
+<footer>
+<nav><a href="/support/ko/">도움말과 문의</a><a href="/privacy/ko/">개인정보 처리방침</a><a href="mailto:support@crogapp.com">support@crogapp.com</a></nav>
+<p>Apple, Apple 로고, iPhone, iPad는 미국과 그 밖의 나라와 지역에서 등록된 Apple Inc.의 상표입니다. App Store는 Apple Inc.의 서비스표입니다.</p>
+</footer>
+</main>
+<script>
+(() => {
+  const root = document.documentElement, look = () => {
+    const end = root.scrollHeight - innerHeight;
+    root.classList.toggle('low', scrollY > Math.max(end / 2, end - 200));
+  };
+  addEventListener('scroll', look, { passive: true });
+  look();
+})();
+</script>
+</body>
+</html>
