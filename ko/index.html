@@ -234,15 +234,43 @@ footer p { max-width: 700px; margin: 12px auto 0; color: rgba(26, 27, 34, 0.72);
   const TAIL = 0.6;
   const films = $('[data-film]').map((box) => {
     const film = { box, near: false, time: null };
-    let players = [], front = 0, passing = false, primed = false, url = '', opened = false, turn = 0;
+    let players = [], front = 0, passing = false, primed = false, url = '', opened = false, direct = false, turn = 0;
     let lag = 0.1;
-    const go = (video) => video.play().catch(() => {});
+    let moved = 0, last = 0;
+    const go = (video) => {
+      if (video.paused) video.from = video.currentTime;
+      video.rest = false;
+      video.play().catch(() => {});
+    };
+    const flows = (video) => Math.abs(video.currentTime - video.from) > 0.1;
+    const rest = (video) => {
+      video.rest = true;
+      if (!flows(video)) return;
+      video.pause();
+      if (passing || video !== players[1 - front]) return;
+      video.from = video.currentTime = 0;
+      primed = true;
+    };
     const make = () => {
       const video = document.createElement('video');
-      Object.assign(video, { muted: true, playsInline: true, preload: 'auto', disablePictureInPicture: true, disableRemotePlayback: true, src: url });
+      Object.assign(video, { muted: true, playsInline: true, preload: 'auto', disablePictureInPicture: true, disableRemotePlayback: true, src: url, from: 0 });
       video.setAttribute('aria-hidden', 'true');
+      video.addEventListener('timeupdate', () => video.rest && rest(video));
+      // 받아 둔 것을 틀지 못하는 브라우저에서는 주소로 바로 튼다. 그래도 안 되면 사진으로 둔다
+      video.addEventListener('error', () => {
+        if (!players.includes(video)) return;
+        film.close();
+        opened = direct;
+        direct = true;
+        film.run();
+      });
       box.append(video);
       return video;
+    };
+    const drop = (video) => {
+      video.removeAttribute('src');
+      video.load();
+      video.remove();
     };
     const seen = (video, then, at = 0) => {
       let waiting = true;
@@ -258,17 +286,7 @@ footer p { max-width: 700px; margin: 12px auto 0; color: rgba(26, 27, 34, 0.72);
         done();
       });
     };
-    const prime = () => {
-      if (primed || passing) return;
-      const next = players[1 - front];
-      next.play().then(() => {
-        primed = true;
-        if (passing) return;
-        next.pause();
-        next.currentTime = 0;
-      }, () => {});
-    };
-    const open = async (direct = false) => {
+    const open = async () => {
       const path = `/film/${(wide.matches && box.dataset.wide) || box.dataset.film}.mp4`, mine = ++turn;
       opened = true;
       const blob = !direct && await fetch(path, { priority: 'low' }).then((answer) => (answer.ok ? answer.blob() : null), () => null);
@@ -277,61 +295,95 @@ footer p { max-width: 700px; margin: 12px auto 0; color: rgba(26, 27, 34, 0.72);
       url = direct ? path : URL.createObjectURL(blob);
       players = [make(), make()];
       const [video] = players, at = +box.dataset.at;
-      // 어떻게 해도 틀 수 없으면 사진으로 둔다
-      for (const player of players) player.addEventListener('error', () => {
-        if (mine !== turn) return;
-        film.close();
-        if (direct) opened = true;
-        else void open(true);
-      }, { once: true });
       video.addEventListener('loadedmetadata', () => {
         // 사진과 같은 장부터 튼다
         video.currentTime = at;
         seen(video, () => {
+          if (video !== players[front]) return;
           video.classList.add('on', 'top');
+          moved = performance.now();
           prime();
         }, at);
         film.run();
       }, { once: true });
     };
+    const prime = () => {
+      if (primed || passing) return;
+      go(players[1 - front]);
+      rest(players[1 - front]);
+    };
     const pass = () => {
-      const old = players[front], next = players[1 - front], mine = turn;
+      const old = players[front], next = players[1 - front];
       passing = true;
       seen(next, () => {
-        if (mine !== turn) return;
+        // 앞의 것이 먼저 돌아가 이어 가고 있거나, 엉뚱한 장면에서 시작했으면 넘기지 않는다
+        if (!passing || next !== players[1 - front] || next.currentTime > 1) return;
+        // 어쩌다 한 번 늦은 것에 끌려가지 않게 반씩만 맞춘다
         const late = old.currentTime - (old.duration - TAIL) - next.currentTime;
-        lag = Math.min(0.4, Math.max(0, lag + late));
+        if (late > -1) lag = Math.min(0.4, Math.max(0, lag + late / 2));
         old.classList.remove('top');
         next.classList.add('on', 'top');
         setTimeout(() => {
-          if (mine !== turn) return;
+          if (next !== players[1 - front]) return;
           old.classList.remove('on');
-          old.pause();
-          old.currentTime = 0;
           front = 1 - front;
-          passing = false;
+          passing = primed = false;
+          rest(old);
         }, 300);
       });
       go(next);
     };
-    film.run = () => {
-      if (!film.near || paused || document.hidden) return players.forEach((video) => video.pause());
+    const again = (time) => {
+      const video = players[front], next = players[1 - front];
+      video.from = video.currentTime = time;
+      go(video);
+      if (passing) return;
+      // 틀었는데 한 바퀴가 지나도록 흐르지 않은 것은 새것으로 바꾼다
+      if (!next.paused) {
+        drop(next);
+        players[1 - front] = make();
+      }
+      prime();
+    };
+    film.run = (touched = false) => {
+      if (!film.near || paused || document.hidden) return players.forEach(rest);
       if (!opened) return void open();
       if (!players.length) return;
-      // 저전력 모드에서는 틀 수 없다. 사진으로 두었다가 화면을 누르면 둘 다 다시 해 본다
+      // 저전력 모드에서는 틀 수 없어서 사진으로 두었다가, 화면을 누르면 다시 해 본다. 누른 그때 튼 것만 그 뒤로도 틀 수 있으므로 둘 다 튼다
+      moved = performance.now();
       go(players[front]);
       if (passing) go(players[1 - front]);
-      else if (players[front].classList.contains('on')) prime();
+      else if (touched || players[front].classList.contains('on')) prime();
     };
     film.step = () => {
-      const video = players[front];
-      if (!video?.classList.contains('on')) return;
+      const video = players[front], now = performance.now();
+      if (!film.near || !video?.classList.contains('on')) return;
       const { currentTime, duration } = video, loop = duration - TAIL;
       film.time = currentTime < loop ? currentTime : currentTime - loop;
-      if (!passing && currentTime > loop - lag) pass();
+      if (video.seeking || !video.classList.contains('top')) return;
+      // 처음으로 돌아간 앞의 것이 늦은 다음 것보다 먼저 흐르면 혼자 이어 간다
+      if (passing && currentTime < loop - 1 && flows(video)) {
+        passing = primed = false;
+        rest(players[1 - front]);
+      }
+      // 다음 것이 없으면 되풀이하는 자리에서 바로 돌아간다. 처음 장으로 돌아가는 것이 가장 덜 멈칫한다
+      if (currentTime > (primed ? duration - 0.1 : loop)) again(currentTime - loop);
+      else if (primed && !passing && currentTime > loop - lag) pass();
+      if (currentTime !== last) {
+        last = currentTime;
+        moved = now;
+      } else if (now > moved + 3000) {
+        // 전화가 오는 때처럼 기기가 멈춘 것은 다시 튼다. 트는 줄 알면서 흐르지 않는 것은 다시 틀라고 해도 그대로여서, 멈췄다가 자리를 조금 옮겨 튼다
+        moved = now;
+        if (!video.paused) {
+          video.pause();
+          video.currentTime += 0.01;
+        }
+        go(video);
+      }
     };
     film.close = () => {
-      players.forEach((video) => video.remove());
+      players.forEach(drop);
       URL.revokeObjectURL(url);
       film.time = null;
       players = [];
@@ -339,8 +391,8 @@ footer p { max-width: 700px; margin: 12px auto 0; color: rgba(26, 27, 34, 0.72);
       passing = primed = opened = false;
       turn++;
     };
-    new IntersectionObserver(([entry]) => {
-      film.near = entry.isIntersecting;
+    new IntersectionObserver((entries) => {
+      film.near = entries.pop().isIntersecting;
       film.run();
       wake();
     }, { rootMargin: '20% 0px' }).observe(box);
@@ -353,17 +405,18 @@ footer p { max-width: 700px; margin: 12px auto 0; color: rgba(26, 27, 34, 0.72);
     requestAnimationFrame(function step() {
       awake = !paused && films.some((film) => film.near);
       if (!awake) return;
+      requestAnimationFrame(step);
       films.forEach((film) => film.step());
       solve();
-      requestAnimationFrame(step);
     });
   };
-  const run = () => {
-    films.forEach((film) => film.run());
+  const run = (touched) => {
+    films.forEach((film) => film.run(touched));
     wake();
   };
-  document.addEventListener('visibilitychange', run);
-  document.addEventListener('click', run);
+  document.addEventListener('visibilitychange', () => run());
+  // iPhone은 글이나 바탕을 누른 것을 click으로 알려 주지 않을 때가 있다
+  for (const touch of ['click', 'touchend']) document.addEventListener(touch, () => run(true));
   wide.addEventListener('change', () => {
     for (const film of films) if (film.box.dataset.wide) film.close();
     run();
@@ -379,7 +432,7 @@ footer p { max-width: 700px; margin: 12px auto 0; color: rgba(26, 27, 34, 0.72);
     event.stopPropagation();
     paused = !paused;
     mark();
-    run();
+    run(true);
   });
   // ---------- 함께 풀리는 스도쿠 ----------
   const list = $('.boards')[0], grow = films.find((film) => film.box.dataset.film === 'grow');
